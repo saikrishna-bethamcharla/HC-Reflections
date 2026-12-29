@@ -6005,7 +6005,7 @@
             method: 'POST',
             headers: ZOHO_CRM_CONFIG.headers,
             body: JSON.stringify({ data: [payload] })
-          }).catch(function () {});
+          }).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error((j&&j.error)||('HTTP '+r.status));});}).catch(function(e){alert('Submission could not reach the server. Your reflection is saved on this device - please try again or contact HRD. ('+e.message+')');});
         }
         renderProcessSummary();
         return payload;
